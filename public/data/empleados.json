@@ -1,0 +1,30 @@
+[
+    {
+        "id_emp": 100,
+        "name": "Rafael Niebla Mejia",
+        "user": "Rniebla26",
+        "initial_password": "niebla@9890",
+        "role": "Administrador",
+        "payment_scheme": "Fijo",
+        "active": true
+
+    },
+    {
+        "id_emp": 101,
+        "name": "laura mendez",
+        "user": "laura26",
+        "initial_password": "laura123",
+        "role": "Encargado",
+        "payment_scheme": "Semanal",
+        "active": true
+    },
+    {
+        "id_emp": 102,
+        "name": "Sofia Ramirez",
+        "user": "sofia26",
+        "initial_password": "sofia123",
+        "role": "Empleado General",
+        "payment_scheme": "Destajo ($4.90/pz)",
+        "active": true
+    }
+]
