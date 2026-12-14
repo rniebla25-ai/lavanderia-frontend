@@ -1,0 +1,178 @@
+import { useState } from 'react';
+import Sidebar from './Sidebar';
+import Modal from './Modal';
+import { getMenuForRole } from '../config/menuConfig';
+import '../styles/layout.css';
+
+function formatCurrentDate() {
+  return new Date().toLocaleDateString('es-MX', {
+    weekday: 'long',
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+  });
+}
+
+export default function MainLayout({ employee, onLogout }) {
+  const allowedModules = getMenuForRole(employee?.role);
+  const defaultModule = allowedModules[0]?.id || 'dashboard';
+
+  const [activeModule, setActiveModule] = useState(defaultModule);
+  const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [showLogoutModal, setShowLogoutModal] = useState(false);
+  const handleConfirmLogout = () => {
+    setShowLogoutModal(false);
+    onLogout();
+};
+
+  const currentModuleInfo =
+    allowedModules.find((item) => item.id === activeModule) || allowedModules[0];
+
+  const quickActions = allowedModules.filter((item) => item.id !== 'dashboard');
+  const hasDashboard = allowedModules.some((item) => item.id === 'dashboard');
+
+  return (
+    <div className="app-shell">
+      <Sidebar
+        employee={employee}
+        activeModule={activeModule}
+        onSelectModule={setActiveModule}
+        onLogout={() => setShowLogoutModal(true)}
+        isOpen={sidebarOpen}
+        onClose={() => setSidebarOpen(false)}
+        />
+
+      <div className="app-main">
+        <header className="topbar">
+          <div className="topbar-left">
+            <button
+              type="button"
+              className="topbar-menu-btn"
+              onClick={() => setSidebarOpen(true)}
+              aria-label="Abrir menú"
+            >
+              ☰
+            </button>
+            <div>
+              <h1 className="topbar-title">
+                {currentModuleInfo?.icon} {currentModuleInfo?.label || 'Inicio'}
+              </h1>
+              <p className="topbar-subtitle">
+                {currentModuleInfo?.description}
+              </p>
+            </div>
+          </div>
+
+          <div className="topbar-right">
+            <span className="topbar-date">{formatCurrentDate()}</span>
+            <span className="topbar-scheme">
+              Esquema: <strong>{employee?.payment_scheme || 'N/A'}</strong>
+            </span>
+          </div>
+        </header>
+
+        <main className="app-content">
+          {activeModule === 'dashboard' ? (
+            <section className="dashboard-view">
+              <div className="welcome-banner">
+                <div>
+                  <h2>¡Hola, {employee?.name}!</h2>
+                  <p>
+                    Sesión iniciada como <strong>{employee?.role}</strong> (ID #
+                    {employee?.id_emp}). Selecciona un módulo para comenzar la
+                    jornada.
+                  </p>
+                </div>
+                {allowedModules.some((m) => m.id === 'pos') && (
+                  <button
+                    type="button"
+                    className="welcome-cta"
+                    onClick={() => setActiveModule('pos')}
+                  >
+                    + Nueva Nota (POS)
+                  </button>
+                )}
+              </div>
+
+              <div className="kpi-grid">
+                <article className="kpi-card kpi-card--blue">
+                  <span className="kpi-label">Notas registradas hoy</span>
+                  <strong className="kpi-value">0</strong>
+                  <span className="kpi-foot">Mostrador y recepción</span>
+                </article>
+
+                <article className="kpi-card kpi-card--yellow">
+                  <span className="kpi-label">Pendientes de entrega</span>
+                  <strong className="kpi-value">0</strong>
+                  <span className="kpi-foot">En proceso o listas</span>
+                </article>
+
+                <article className="kpi-card kpi-card--red">
+                  <span className="kpi-label">Saldo por cobrar</span>
+                  <strong className="kpi-value">$0.00</strong>
+                  <span className="kpi-foot">Bloqueo activo sin liquidar</span>
+                </article>
+
+                <article className="kpi-card kpi-card--green">
+                  <span className="kpi-label">Piezas planchadas hoy</span>
+                  <strong className="kpi-value">0 pz</strong>
+                  <span className="kpi-foot">Tarifa destajo: $4.90 / pz</span>
+                </article>
+              </div>
+
+              <div className="quick-section">
+                <h3 className="section-heading">Accesos rápidos disponibles</h3>
+                <div className="quick-grid">
+                  {quickActions.map((mod) => (
+                    <button
+                      key={mod.id}
+                      type="button"
+                      className="quick-card"
+                      onClick={() => setActiveModule(mod.id)}
+                    >
+                      <span className="quick-card-icon" aria-hidden="true">
+                        {mod.icon}
+                      </span>
+                      <strong className="quick-card-title">{mod.label}</strong>
+                      <p className="quick-card-desc">{mod.description}</p>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </section>
+          ) : (
+            <section className="module-placeholder">
+              <div className="placeholder-icon" aria-hidden="true">
+                {currentModuleInfo?.icon}
+              </div>
+              <h2>{currentModuleInfo?.label}</h2>
+              <p>{currentModuleInfo?.description}</p>
+              <button
+              type="button"
+              className="placeholder-back-btn"
+              onClick={() => setActiveModule('dashboard')}
+              >
+                Volver al Inicio
+              </button>
+            </section>
+          )}
+        </main>
+      </div>
+      <Modal
+      isOpen={showLogoutModal}
+      onClose={() => setShowLogoutModal(false)}
+      title="Cerrar sesión"
+      icon="🚪"
+      variant="danger"
+      footer={
+      <>
+      <button type="button" className="modal-btn modal-btn--secondary" onClick={() => setShowLogoutModal(false)}>Cancelar</button>
+         <button type="button" className="modal-btn modal-btn--danger" onClick={handleConfirmLogout}>Sí, cerrar sesión</button>
+         </>
+         }
+         >
+            <p>¿Seguro que deseas cerrar tu sesión actual,{' '}<strong>{employee?.name}</strong>?</p>
+        </Modal>
+ </div>
+  );
+}

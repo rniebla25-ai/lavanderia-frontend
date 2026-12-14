@@ -71,7 +71,7 @@ export default function Login({ onLoginSuccess }) {
 
   return (
     <main className="login-wrapper">
-      <span className="version-badge">v0.1.0-alpha</span>
+      <span className="version-badge">v0.2.0-alpha</span>
       <div className="burble burble-1" />
       <div className="burble burble-2" />
       <div className="burble burble-3" />

@@ -1,0 +1,147 @@
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(15, 23, 42, 0.58);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  animation: modalBackdropIn 0.18s ease-out;
+}
+
+.modal-card {
+  width: 100%;
+  max-width: 440px;
+  background: #ffffff;
+  border-radius: 18px;
+  border-top: 6px solid #0077b6;
+  box-shadow: 0 24px 55px rgba(2, 62, 138, 0.35);
+  overflow: hidden;
+  animation: modalCardIn 0.2s ease-out;
+}
+
+.modal-card--info { border-top-color: #0077b6; }
+.modal-card--warning { border-top-color: #f59e0b; }
+.modal-card--danger { border-top-color: #e52521; }
+.modal-card--success { border-top-color: #10b981; }
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 20px 22px 12px;
+}
+
+.modal-title-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.modal-icon {
+  font-size: 1.4rem;
+  line-height: 1;
+}
+
+.modal-title {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: #023e8a;
+}
+
+.modal-close-btn {
+  border: none;
+  background: #f1f5f9;
+  color: #475569;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.modal-close-btn:hover {
+  background: #e2e8f0;
+  color: #0f172a;
+}
+
+.modal-body {
+  padding: 6px 22px 20px;
+  font-size: 0.93rem;
+  color: #334155;
+  line-height: 1.5;
+}
+
+.modal-footer {
+  padding: 14px 22px 20px;
+  background: #f8fafc;
+  border-top: 1px solid #e2e8f0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.modal-btn {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.15s ease, opacity 0.15s ease, background 0.15s ease;
+}
+
+.modal-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.modal-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.modal-btn--secondary {
+  background: #e2e8f0;
+  color: #1e293b;
+}
+
+.modal-btn--secondary:hover {
+  background: #cbd5e1;
+}
+
+.modal-btn--primary {
+  background: linear-gradient(135deg, #0077b6, #023e8a);
+  color: #ffffff;
+}
+
+.modal-btn--danger {
+  background: linear-gradient(135deg, #e52521, #9e1b1e);
+  color: #ffffff;
+}
+
+.modal-btn--success {
+  background: linear-gradient(135deg, #059669, #10b981);
+  color: #ffffff;
+}
+
+@keyframes modalBackdropIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes modalCardIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
