@@ -1,0 +1,217 @@
+:root {
+  --azul-claro: #00a8e8;
+  --azul-medio: #0077b6;
+  --azul-oscuro: #023e8a;
+  --rojo-principal: #e52521;
+  --rojo-oscuro: #9e1b1e;
+  --amarillo-acento: #ffd000;
+  --texto-oscuro: #1e293b;
+  --texto-suave: #64748b;
+  --borde-suave: #e2e8f0;
+  --blanco: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+.login-wrapper {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(
+    circle at top left,
+    var(--azul-claro),
+    var(--azul-medio) 55%,
+    var(--azul-oscuro)
+  );
+}
+
+.burble {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 30% 30%,
+    rgba(255, 255, 255, 0.55),
+    rgba(255, 255, 255, 0.08)
+  );
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  pointer-events: none;
+}
+
+.burble-1 { width: 180px; height: 180px; top: -40px; left: -30px; }
+.burble-2 { width: 120px; height: 120px; bottom: 40px; left: 8%; }
+.burble-3 { width: 220px; height: 220px; bottom: -60px; right: -40px; }
+.burble-4 { width: 90px; height: 90px; top: 18%; right: 12%; }
+
+.login-card {
+  width: 100%;
+  max-width: 440px;
+  background: var(--blanco);
+  border-radius: 20px;
+  padding: 32px;
+  box-shadow: 0 24px 50px rgba(2, 62, 138, 0.35);
+  position: relative;
+  z-index: 2;
+  border-top: 6px solid var(--rojo-principal);
+}
+
+.brand-header {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.brand-badge {
+  width: 78px;
+  height: 78px;
+  margin: 0 auto 12px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--azul-claro), var(--azul-medio));
+  border: 4px solid var(--amarillo-acento);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 18px rgba(0, 119, 182, 0.25);
+}
+
+.brand-subtitle {
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: var(--azul-oscuro);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.form-group {
+  margin-bottom: 18px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--texto-oscuro);
+  margin-bottom: 6px;
+}
+
+.required-star {
+  color: var(--rojo-principal);
+}
+
+.input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-wrapper input {
+  width: 100%;
+  padding: 12px 68px 12px 14px;
+  border: 2px solid var(--borde-suave);
+  border-radius: 10px;
+  font-size: 0.95rem;
+  color: var(--texto-oscuro);
+  background: var(--blanco);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.input-wrapper input:focus {
+  outline: none;
+  border-color: var(--azul-claro);
+  box-shadow: 0 0 0 3px rgba(0, 168, 232, 0.18);
+}
+
+.toggle-pass-btn {
+  position: absolute;
+  right: 10px;
+  background: transparent;
+  border: none;
+  color: var(--azul-medio);
+  font-weight: 700;
+  font-size: 0.8rem;
+  cursor: pointer;
+  padding: 4px 6px;
+}
+
+.security-hint {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--texto-suave);
+  margin-top: 5px;
+}
+
+.login-btn {
+  padding: 13px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--rojo-principal), var(--rojo-oscuro));
+  color: var(--blanco);
+  font-size: 1rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.2s;
+  box-shadow: 0 8px 18px rgba(229, 37, 33, 0.3);
+  width: 100%;
+}
+
+.login-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 22px rgba(229, 37, 33, 0.4);
+}
+
+.login-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.version-badge {
+  position: fixed;
+  bottom: 14px;
+  right: 16px;
+  z-index: 10;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(2, 62, 138, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  backdrop-filter: blur(4px);
+}
+
+.brand-logos {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.mascota-img {
+  width: 150px;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 10px rgba(2, 62, 138, 0.2));
+  position: relative;
+  z-index: 1;
+}
+
+.logo-texto-img {
+  width: 230px;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+  margin-top: -70px;
+  position: relative;
+  z-index: 2;
+}

@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import Toastify from "toastify-js";
 import "toastify-js/src/toastify.css";
 import Login from './components/login';
@@ -12,7 +12,7 @@ export default function App() {
   const [CheckingSession, SetCheckingSession] = useState(true);
 
   useEffect(() => {
-    const getActiveSession()
+    getActiveSession()
     .then((employee) => setActiveSession(employee))
     .finally(() => SetCheckingSession(false));
   }, []);
