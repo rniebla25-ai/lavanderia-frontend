@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import Toastify from 'toastify-js';
 import Sidebar from './Sidebar';
 import Modal from './Modal';
+import EntregasModule from './EntregasModule';
 import AdminAuthModal from './AdminAuthModal';
 import FundAmountModal from './FundAmountModal';
 import PosModule from './PosModule';
@@ -225,13 +226,20 @@ export default function MainLayout({ employee, onLogout }) {
               </div>
             </section>
           ) : activeModule === 'pos' ? (
-            <PosModule
-              employee={employee}
-              activeShift={activeShift}
-              requiresFund={requiresFund}
-              onRequireFundWarning={() => setShowNoFundWarning(true)}
-            />
-          ) : (
+  <PosModule
+    employee={employee}
+    activeShift={activeShift}
+    requiresFund={requiresFund}
+    onRequireFundWarning={() => setShowNoFundWarning(true)}
+  />
+) : activeModule === 'entregas' ? (
+  <EntregasModule
+    employee={employee}
+    activeShift={activeShift}
+    requiresFund={requiresFund}
+    onRequireFundWarning={() => setShowNoFundWarning(true)}
+  />
+) : (
             <section className="module-placeholder">
               <div className="placeholder-icon" aria-hidden="true">
                 {currentModuleInfo?.icon}

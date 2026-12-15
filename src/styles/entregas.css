@@ -1,0 +1,290 @@
+.entregas-container {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  max-width: 1180px;
+}
+
+.entregas-toolbar {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 18px 20px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.entregas-search {
+  width: 100%;
+  padding: 11px 14px;
+  border: 2px solid #e2e8f0;
+  border-radius: 10px;
+  font-size: 0.92rem;
+}
+
+.entregas-search:focus {
+  outline: none;
+  border-color: #00a8e8;
+}
+
+.entregas-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.entregas-filter-btn {
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  color: #334155;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.entregas-filter-btn--active {
+  background: #023e8a;
+  border-color: #023e8a;
+  color: #ffffff;
+}
+
+.entregas-empty {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 36px 20px;
+  text-align: center;
+  color: #64748b;
+  border: 1px dashed #cbd5e1;
+  font-size: 0.94rem;
+}
+
+.entregas-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.nota-card {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 18px 20px;
+  border: 1px solid #e2e8f0;
+  border-left: 5px solid #0077b6;
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.05);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.nota-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.nota-folio-group {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.nota-folio {
+  font-size: 1rem;
+  font-weight: 800;
+  color: #023e8a;
+}
+
+.nota-status {
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.nota-status--recibido {
+  background: #e0f2fe;
+  color: #0369a1;
+}
+
+.nota-status--en_proceso {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.nota-status--listo {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.nota-status--entregado {
+  background: #e2e8f0;
+  color: #475569;
+}
+
+.nota-lock-badge {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #fee2e2;
+  color: #b91c1c;
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+.nota-date {
+  font-size: 0.8rem;
+  color: #64748b;
+}
+
+.nota-card-body {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.nota-client {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.nota-client strong {
+  font-size: 0.98rem;
+  color: #0f172a;
+}
+
+.nota-client span,
+.nota-client small {
+  font-size: 0.82rem;
+  color: #64748b;
+}
+
+.nota-amounts {
+  display: flex;
+  gap: 22px;
+  background: #f8fafc;
+  padding: 10px 16px;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+}
+
+.nota-amounts > div {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.nota-amounts span {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #64748b;
+  text-transform: uppercase;
+}
+
+.nota-amounts strong {
+  font-size: 1rem;
+  color: #0f172a;
+}
+
+.text-paid {
+  color: #059669 !important;
+}
+
+.text-debt {
+  color: #e52521 !important;
+}
+
+.nota-card-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid #f1f5f9;
+}
+
+.nota-status-select {
+  padding: 8px 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 9px;
+  background: #ffffff;
+  color: #1e293b;
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+.nota-btn {
+  padding: 8px 14px;
+  border: none;
+  border-radius: 9px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.nota-btn--ghost {
+  background: #f1f5f9;
+  color: #023e8a;
+}
+
+.nota-btn--ghost:hover {
+  background: #e2e8f0;
+}
+
+.nota-btn--pay {
+  background: linear-gradient(135deg, #0077b6, #023e8a);
+  color: #ffffff;
+}
+
+.nota-btn--deliver {
+  background: linear-gradient(135deg, #059669, #10b981);
+  color: #ffffff;
+}
+
+.nota-btn--locked {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.nota-detail-modal {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.9rem;
+}
+
+.nota-detail-modal hr {
+  border: none;
+  border-top: 1px dashed #cbd5e1;
+  margin: 8px 0;
+}
+
+.nota-detail-list {
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.nota-no-payments {
+  font-size: 0.84rem;
+  color: #94a3b8;
+}
+
+.nota-delivered-info {
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: #dcfce7;
+  color: #166534;
+  font-size: 0.84rem;
+}
