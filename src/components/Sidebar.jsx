@@ -94,7 +94,7 @@ export default function Sidebar({
           >
             Cerrar sesión
           </button>
-          <span className="sidebar-version">v0.2.0-alpha</span>
+          <span className="sidebar-version">v1.0.0</span>
         </div>
       </aside>
     </>

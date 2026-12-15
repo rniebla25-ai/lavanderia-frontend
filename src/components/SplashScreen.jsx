@@ -34,7 +34,7 @@ export default function SplashScreen({ employee }) {
         <span className="splash-status">Preparando espacio de trabajo...</span>
       </div>
 
-      <span className="splash-version">v0.2.0-alpha</span>
+      <span className="splash-version">v1.0.0</span>
     </div>
   );
 }

@@ -8,6 +8,11 @@ import FundAmountModal from './FundAmountModal';
 import PosModule from './PosModule';
 import PlanchadoAdminModule from './PlanchadoAdminModule';
 import PlanchadoEmpleadoModule from './PlanchadoEmpleadoModule';
+import ClientesModule from './ClientesModule';
+import CatalogoModule from './CatalogoModule';
+import PersonalModule from './PersonalModule';
+import CajaModule from './CajaModule';
+import { getDashboardMetrics } from '../services/dashboardService';
 import { getMenuForRole } from '../config/menuConfig';
 import {
   getActiveShiftForEmployee,
@@ -49,10 +54,26 @@ export default function MainLayout({ employee, onLogout }) {
       .catch((err) => console.error('Error al consultar turno activo:', err));
   }, [employee?.id_emp]);
 
+// ✅ ASÍ DEBE QUEDAR
   const currentModuleInfo =
     allowedModules.find((item) => item.id === activeModule) || allowedModules[0];
   const quickActions = allowedModules.filter((item) => item.id !== 'dashboard');
   const hasDashboard = allowedModules.some((item) => item.id === 'dashboard');
+
+  const [metrics, setMetrics] = useState({
+    notasHoy: 0,
+    pendientesEntrega: 0,
+    saldoPorCobrar: 0,
+    piezasPlanchadasHoy: 0,
+    montoDestajoHoy: 0,
+  });
+
+  useEffect(() => {
+    if (activeModule !== 'dashboard' || !hasDashboard) return;
+    getDashboardMetrics()
+      .then((data) => setMetrics(data))
+      .catch((err) => console.error('Error al cargar KPIs:', err));
+  }, [activeModule, hasDashboard]);
 
   const handleSelectModule = (moduleId) => {
     if (moduleId === 'pos' && requiresFund) {
@@ -182,30 +203,50 @@ export default function MainLayout({ employee, onLogout }) {
               )}
 
               <div className="kpi-grid">
-                <article className="kpi-card kpi-card--blue">
-                  <span className="kpi-label">Notas registradas hoy</span>
-                  <strong className="kpi-value">0</strong>
-                  <span className="kpi-foot">Mostrador y recepción</span>
-                </article>
+                  <article
+                    className="kpi-card kpi-card--blue"
+                    onClick={() => handleSelectModule('entregas')}
+                    style={{ cursor: 'pointer' }}
+                  >
+                    <span className="kpi-label">Notas registradas hoy</span>
+                    <strong className="kpi-value">{metrics.notasHoy}</strong>
+                    <span className="kpi-foot">Mostrador y recepción</span>
+                  </article>
 
-                <article className="kpi-card kpi-card--yellow">
-                  <span className="kpi-label">Pendientes de entrega</span>
-                  <strong className="kpi-value">0</strong>
-                  <span className="kpi-foot">En proceso o listas</span>
-                </article>
+                  <article
+                    className="kpi-card kpi-card--yellow"
+                    onClick={() => handleSelectModule('entregas')}
+                    style={{ cursor: 'pointer' }}
+                  >
+                    <span className="kpi-label">Pendientes de entrega</span>
+                    <strong className="kpi-value">{metrics.pendientesEntrega}</strong>
+                    <span className="kpi-foot">En proceso o listas</span>
+                  </article>
 
-                <article className="kpi-card kpi-card--red">
-                  <span className="kpi-label">Saldo por cobrar</span>
-                  <strong className="kpi-value">$0.00</strong>
-                  <span className="kpi-foot">Bloqueo activo sin liquidar</span>
-                </article>
+                  <article
+                    className="kpi-card kpi-card--red"
+                    onClick={() => handleSelectModule('entregas')}
+                    style={{ cursor: 'pointer' }}
+                  >
+                    <span className="kpi-label">Saldo por cobrar</span>
+                    <strong className="kpi-value">
+                      ${metrics.saldoPorCobrar.toFixed(2)}
+                    </strong>
+                    <span className="kpi-foot">Bloqueo activo sin liquidar</span>
+                  </article>
 
-                <article className="kpi-card kpi-card--green">
-                  <span className="kpi-label">Piezas planchadas hoy</span>
-                  <strong className="kpi-value">0 pz</strong>
-                  <span className="kpi-foot">Tarifa destajo: $4.90 / pz</span>
-                </article>
-              </div>
+                  <article
+                    className="kpi-card kpi-card--green"
+                    onClick={() => handleSelectModule('planchado')}
+                    style={{ cursor: 'pointer' }}
+                  >
+                    <span className="kpi-label">Piezas planchadas hoy</span>
+                    <strong className="kpi-value">{metrics.piezasPlanchadasHoy} pz</strong>
+                    <span className="kpi-foot">
+                      Destajo hoy: ${metrics.montoDestajoHoy.toFixed(2)} ($4.90 / pz)
+                    </span>
+                  </article>
+                </div>
 
               <div className="quick-section">
                 <h3 className="section-heading">Accesos rápidos disponibles</h3>
@@ -228,26 +269,39 @@ export default function MainLayout({ employee, onLogout }) {
               </div>
             </section>
           ) : activeModule === 'pos' ? (
-  <PosModule
-    employee={employee}
-    activeShift={activeShift}
-    requiresFund={requiresFund}
-    onRequireFundWarning={() => setShowNoFundWarning(true)}
-  />
-) : activeModule === 'entregas' ? (
-  <EntregasModule
-    employee={employee}
-    activeShift={activeShift}
-    requiresFund={requiresFund}
-    onRequireFundWarning={() => setShowNoFundWarning(true)}
-  />
-) : activeModule === 'planchado' ? (
-  <PlanchadoAdminModule employee={employee} />
-) : activeModule === 'mis-trabajos' ? (
-  <PlanchadoEmpleadoModule employee={employee} mode="activos" />
-) : activeModule === 'mi-historial' ? (
-  <PlanchadoEmpleadoModule employee={employee} mode="historial" />
-) : (
+          <PosModule
+              employee={employee}
+              activeShift={activeShift}
+              requiresFund={requiresFund}
+              onRequireFundWarning={() => setShowNoFundWarning(true)}
+            />
+          ) : activeModule === 'entregas' ? (
+            <EntregasModule
+              employee={employee}
+              activeShift={activeShift}
+              requiresFund={requiresFund}
+              onRequireFundWarning={() => setShowNoFundWarning(true)}
+            />
+          ) : activeModule === 'planchado' ? (
+            <PlanchadoAdminModule employee={employee} />
+          ) : activeModule === 'mis-trabajos' ? (
+            <PlanchadoEmpleadoModule employee={employee} mode="activos" />
+          ) : activeModule === 'mi-historial' ? (
+            <PlanchadoEmpleadoModule employee={employee} mode="historial" />
+          ) : activeModule === 'reportes' ? (
+          <CajaModule
+              employee={employee}
+              activeShift={activeShift}
+              onShiftUpdated={setActiveShift}
+              onExitToDashboard={() => setActiveModule('dashboard')}
+            />
+          ) : activeModule === 'clientes' ? (
+            <ClientesModule />
+          ) : activeModule === 'catalogo' ? (
+            <CatalogoModule />
+          ) : activeModule === 'empleados' ? (
+            <PersonalModule currentEmployee={employee} />
+          ) : (
             <section className="module-placeholder">
               <div className="placeholder-icon" aria-hidden="true">
                 {currentModuleInfo?.icon}
