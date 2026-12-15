@@ -6,6 +6,8 @@ import EntregasModule from './EntregasModule';
 import AdminAuthModal from './AdminAuthModal';
 import FundAmountModal from './FundAmountModal';
 import PosModule from './PosModule';
+import PlanchadoAdminModule from './PlanchadoAdminModule';
+import PlanchadoEmpleadoModule from './PlanchadoEmpleadoModule';
 import { getMenuForRole } from '../config/menuConfig';
 import {
   getActiveShiftForEmployee,
@@ -239,6 +241,12 @@ export default function MainLayout({ employee, onLogout }) {
     requiresFund={requiresFund}
     onRequireFundWarning={() => setShowNoFundWarning(true)}
   />
+) : activeModule === 'planchado' ? (
+  <PlanchadoAdminModule employee={employee} />
+) : activeModule === 'mis-trabajos' ? (
+  <PlanchadoEmpleadoModule employee={employee} mode="activos" />
+) : activeModule === 'mi-historial' ? (
+  <PlanchadoEmpleadoModule employee={employee} mode="historial" />
 ) : (
             <section className="module-placeholder">
               <div className="placeholder-icon" aria-hidden="true">
