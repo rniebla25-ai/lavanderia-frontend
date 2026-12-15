@@ -1,0 +1,66 @@
+[
+  {
+    "id_prod": 1,
+    "nombre": "Planchado por pieza",
+    "categoria": "Planchado",
+    "precio": 15.00,
+    "unidad": "pieza",
+    "requiere_planchado": true,
+    "activo": true
+  },
+  {
+    "id_prod": 2,
+    "nombre": "Planchado docena (12 piezas)",
+    "categoria": "Planchado",
+    "precio": 160.00,
+    "unidad": "docena",
+    "piezas_equivalentes": 12,
+    "requiere_planchado": true,
+    "activo": true
+  },
+  {
+    "id_prod": 3,
+    "nombre": "Lavado y doblado (hasta 5 kg)",
+    "categoria": "Lavandería",
+    "precio": 85.00,
+    "unidad": "carga",
+    "requiere_planchado": false,
+    "activo": true
+  },
+  {
+    "id_prod": 4,
+    "nombre": "Lavado y planchado por pieza",
+    "categoria": "Mixto",
+    "precio": 25.00,
+    "unidad": "pieza",
+    "requiere_planchado": true,
+    "activo": true
+  },
+  {
+    "id_prod": 5,
+    "nombre": "Lavado de edredón individual / matrimonial",
+    "categoria": "Edredones",
+    "precio": 130.00,
+    "unidad": "pieza",
+    "requiere_planchado": false,
+    "activo": true
+  },
+  {
+    "id_prod": 6,
+    "nombre": "Lavado de edredón King Size",
+    "categoria": "Edredones",
+    "precio": 170.00,
+    "unidad": "pieza",
+    "requiere_planchado": false,
+    "activo": true
+  },
+  {
+    "id_prod": 7,
+    "nombre": "Planchado de vestido / traje",
+    "categoria": "Planchado",
+    "precio": 45.00,
+    "unidad": "pieza",
+    "requiere_planchado": true,
+    "activo": true
+  }
+]

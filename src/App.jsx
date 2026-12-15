@@ -4,6 +4,7 @@ import 'toastify-js/src/toastify.css';
 import Login from './components/login';
 import SplashScreen from './components/SplashScreen';
 import MainLayout from './components/MainLayout';
+import { initAppData } from './services/initDataService';
 import {
   getActiveSession,
   closeActiveSession,
@@ -14,11 +15,12 @@ export default function App() {
   const [checkingSession, setCheckingSession] = useState(true);
   const [showSplash, setShowSplash] = useState(false);
 
-  useEffect(() => {
-    getActiveSession()
-      .then((employee) => setActiveEmployee(employee))
-      .finally(() => setCheckingSession(false));
-  }, []);
+useEffect(() => {
+  Promise.all([initAppData(), getActiveSession()])
+    .then(([, employee]) => setActiveEmployee(employee))
+    .catch((err) => console.error('Error al inicializar datos locales:', err))
+    .finally(() => setCheckingSession(false));
+}, []);
 
   const handleLoginSuccess = (employee) => {
     setActiveEmployee(employee);
