@@ -1,0 +1,11 @@
+USER: Rniebla26
+PASS: niebla@9890
+ROL: ADMIN
+
+USER: laura26
+PASS: laura123
+ROL: ENCARGADO
+
+USER: sofia26
+PASS: sofia123
+ROL: EMPLEADO GRAL
