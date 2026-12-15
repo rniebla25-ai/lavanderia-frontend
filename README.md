@@ -71,7 +71,7 @@ lavanderia-frontend/
 ├── package.json
 └── vite.config.js
 
-
+```
 ## Cómo ejecutar el proyecto
 
 ### Requisitos previos
