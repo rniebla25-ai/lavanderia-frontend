@@ -297,3 +297,52 @@
     align-items: flex-start;
   }
 }
+
+.fund-alert-banner {
+  background: linear-gradient(135deg, #e52521, #9e1b1e);
+  color: #ffffff;
+  padding: 20px 26px;
+  border-radius: 18px;
+  border-left: 6px solid #ffd000;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  box-shadow: 0 12px 26px rgba(229, 37, 33, 0.22);
+}
+
+.fund-alert-banner h3 {
+  font-size: 1.15rem;
+  margin-bottom: 4px;
+}
+
+.fund-alert-banner p {
+  font-size: 0.88rem;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.fund-alert-btn {
+  padding: 12px 22px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #059669, #10b981);
+  color: #ffffff;
+  font-size: 0.92rem;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.22);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.fund-alert-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.28);
+}
+
+@media (max-width: 900px) {
+  .fund-alert-banner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

@@ -1,7 +1,15 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
+import Toastify from 'toastify-js';
 import Sidebar from './Sidebar';
 import Modal from './Modal';
+import AdminAuthModal from './AdminAuthModal';
+import FundAmountModal from './FundAmountModal';
+import PosModule from './PosModule';
 import { getMenuForRole } from '../config/menuConfig';
+import {
+  getActiveShiftForEmployee,
+  registerInitialFund,
+} from '../services/cashService';
 import '../styles/layout.css';
 
 function formatCurrentDate() {
@@ -20,27 +28,84 @@ export default function MainLayout({ employee, onLogout }) {
   const [activeModule, setActiveModule] = useState(defaultModule);
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [showLogoutModal, setShowLogoutModal] = useState(false);
-  const handleConfirmLogout = () => {
-    setShowLogoutModal(false);
-    onLogout();
-};
+
+  // Control de turno, fondo y sesión provisional de Administrador
+  const [activeShift, setActiveShift] = useState(null);
+  const [showNoFundWarning, setShowNoFundWarning] = useState(false);
+  const [showAdminAuthForFund, setShowAdminAuthForFund] = useState(false);
+  const [provisionalAdmin, setProvisionalAdmin] = useState(null);
+
+  const normalizedRole = (employee?.role || '').trim().toLowerCase();
+  const isEncargado = normalizedRole === 'encargado';
+  const requiresFund = isEncargado && !activeShift?.tiene_fondo;
+
+  useEffect(() => {
+    if (!employee?.id_emp) return;
+    getActiveShiftForEmployee(employee.id_emp)
+      .then((shift) => setActiveShift(shift))
+      .catch((err) => console.error('Error al consultar turno activo:', err));
+  }, [employee?.id_emp]);
 
   const currentModuleInfo =
     allowedModules.find((item) => item.id === activeModule) || allowedModules[0];
-
   const quickActions = allowedModules.filter((item) => item.id !== 'dashboard');
   const hasDashboard = allowedModules.some((item) => item.id === 'dashboard');
+
+  const handleSelectModule = (moduleId) => {
+    if (moduleId === 'pos' && requiresFund) {
+      setShowNoFundWarning(true);
+      return;
+    }
+    setActiveModule(moduleId);
+  };
+
+  const handleStartFundFlow = () => {
+    setShowNoFundWarning(false);
+    setShowAdminAuthForFund(true);
+  };
+
+  const handleAdminAuthorizedForFund = (adminObj) => {
+    setShowAdminAuthForFund(false);
+    setProvisionalAdmin(adminObj);
+  };
+
+  const handleConfirmFundAmount = async (amount) => {
+    const updatedShift = await registerInitialFund({
+      employee,
+      admin: provisionalAdmin,
+      amount,
+    });
+    setActiveShift(updatedShift);
+    setProvisionalAdmin(null); // Cierra la sesión provisional del Admin
+
+    Toastify({
+      text: `Fondo de $${amount.toFixed(2)} ingresado correctamente.`,
+      duration: 3200,
+      gravity: 'top',
+      position: 'right',
+      style: {
+        background: 'linear-gradient(135deg, #059669, #10b981)',
+        borderRadius: '10px',
+        fontWeight: '600',
+      },
+    }).showToast();
+  };
+
+  const handleConfirmLogout = () => {
+    setShowLogoutModal(false);
+    onLogout();
+  };
 
   return (
     <div className="app-shell">
       <Sidebar
         employee={employee}
         activeModule={activeModule}
-        onSelectModule={setActiveModule}
+        onSelectModule={handleSelectModule}
         onLogout={() => setShowLogoutModal(true)}
         isOpen={sidebarOpen}
         onClose={() => setSidebarOpen(false)}
-        />
+      />
 
       <div className="app-main">
         <header className="topbar">
@@ -87,12 +152,31 @@ export default function MainLayout({ employee, onLogout }) {
                   <button
                     type="button"
                     className="welcome-cta"
-                    onClick={() => setActiveModule('pos')}
+                    onClick={() => handleSelectModule('pos')}
                   >
                     + Nueva Nota (POS)
                   </button>
                 )}
               </div>
+
+              {requiresFund && (
+                <div className="fund-alert-banner" role="alert">
+                  <div>
+                    <h3>⚠️ Caja sin fondo inicial</h3>
+                    <p>
+                      Aún no se ha asignado un fondo para tu turno. Solicita al
+                      administrador ingresar el fondo para habilitar ventas.
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    className="fund-alert-btn"
+                    onClick={handleStartFundFlow}
+                  >
+                    Ingresar fondo
+                  </button>
+                </div>
+              )}
 
               <div className="kpi-grid">
                 <article className="kpi-card kpi-card--blue">
@@ -128,7 +212,7 @@ export default function MainLayout({ employee, onLogout }) {
                       key={mod.id}
                       type="button"
                       className="quick-card"
-                      onClick={() => setActiveModule(mod.id)}
+                      onClick={() => handleSelectModule(mod.id)}
                     >
                       <span className="quick-card-icon" aria-hidden="true">
                         {mod.icon}
@@ -140,6 +224,13 @@ export default function MainLayout({ employee, onLogout }) {
                 </div>
               </div>
             </section>
+          ) : activeModule === 'pos' ? (
+            <PosModule
+              employee={employee}
+              activeShift={activeShift}
+              requiresFund={requiresFund}
+              onRequireFundWarning={() => setShowNoFundWarning(true)}
+            />
           ) : (
             <section className="module-placeholder">
               <div className="placeholder-icon" aria-hidden="true">
@@ -147,32 +238,107 @@ export default function MainLayout({ employee, onLogout }) {
               </div>
               <h2>{currentModuleInfo?.label}</h2>
               <p>{currentModuleInfo?.description}</p>
-              <button
-              type="button"
-              className="placeholder-back-btn"
-              onClick={() => setActiveModule('dashboard')}
-              >
-                Volver al Inicio
-              </button>
+              <span className="placeholder-badge">
+                Módulo listo para programar en el siguiente paso
+              </span>
+              {hasDashboard && (
+                <button
+                  type="button"
+                  className="placeholder-back-btn"
+                  onClick={() => setActiveModule('dashboard')}
+                >
+                  Volver al Inicio
+                </button>
+              )}
             </section>
           )}
         </main>
       </div>
+
+      {/* Modal: Advertencia de venta sin fondo */}
       <Modal
-      isOpen={showLogoutModal}
-      onClose={() => setShowLogoutModal(false)}
-      title="Cerrar sesión"
-      icon="🚪"
-      variant="danger"
-      footer={
-      <>
-      <button type="button" className="modal-btn modal-btn--secondary" onClick={() => setShowLogoutModal(false)}>Cancelar</button>
-         <button type="button" className="modal-btn modal-btn--danger" onClick={handleConfirmLogout}>Sí, cerrar sesión</button>
-         </>
-         }
-         >
-            <p>¿Seguro que deseas cerrar tu sesión actual,{' '}<strong>{employee?.name}</strong>?</p>
-        </Modal>
- </div>
+        isOpen={showNoFundWarning}
+        onClose={() => setShowNoFundWarning(false)}
+        title="Advertencia"
+        icon="⚠️"
+        variant="warning"
+        footer={
+          <>
+            <button
+              type="button"
+              className="modal-btn modal-btn--secondary"
+              onClick={() => setShowNoFundWarning(false)}
+            >
+              Cerrar
+            </button>
+            <button
+              type="button"
+              className="modal-btn modal-btn--success"
+              onClick={handleStartFundFlow}
+            >
+              Ingresar fondo
+            </button>
+          </>
+        }
+      >
+        <p style={{ marginBottom: '10px' }}>
+          Para realizar ventas es necesario que el administrador ingrese un
+          fondo.
+        </p>
+        <p style={{ fontSize: '0.84rem', color: '#64748b' }}>
+          O bien, contacte al administrador.
+        </p>
+      </Modal>
+
+      {/* Modal: Credenciales provisionales de Administrador */}
+      <AdminAuthModal
+        isOpen={showAdminAuthForFund}
+        onClose={() => setShowAdminAuthForFund(false)}
+        onAuthorized={handleAdminAuthorizedForFund}
+        title="Autorización para Ingresar Fondo"
+        subtitle="Un administrador debe ingresar sus credenciales para asignar el fondo inicial."
+      />
+
+      {/* Modal: Captura de cantidad de fondo */}
+      <FundAmountModal
+        isOpen={Boolean(provisionalAdmin)}
+        admin={provisionalAdmin}
+        employee={employee}
+        onCancel={() => setProvisionalAdmin(null)}
+        onConfirm={handleConfirmFundAmount}
+      />
+
+      {/* Modal: Confirmación de cierre de sesión */}
+      <Modal
+        isOpen={showLogoutModal}
+        onClose={() => setShowLogoutModal(false)}
+        title="Cerrar sesión"
+        icon="🚪"
+        variant="danger"
+        footer={
+          <>
+            <button
+              type="button"
+              className="modal-btn modal-btn--secondary"
+              onClick={() => setShowLogoutModal(false)}
+            >
+              Cancelar
+            </button>
+            <button
+              type="button"
+              className="modal-btn modal-btn--danger"
+              onClick={handleConfirmLogout}
+            >
+              Sí, cerrar sesión
+            </button>
+          </>
+        }
+      >
+        <p>
+          ¿Seguro que deseas cerrar tu sesión actual,{' '}
+          <strong>{employee?.name}</strong>?
+        </p>
+      </Modal>
+    </div>
   );
 }
