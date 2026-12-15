@@ -9,7 +9,6 @@ Aplicación web de **Punto de Venta (POS), Control de Entregas, Planchado a Dest
 * Niebla Mejía Rafael
 * Parra Meza Jesus Alexander
 * Saavedra Ortega Juan Manuel
----
 
 ---
 
@@ -17,6 +16,7 @@ Aplicación web de **Punto de Venta (POS), Control de Entregas, Planchado a Dest
 * **Materia:** Desarrollo Web del Lado del Cliente
 * **Profesor(a):** Dra. Sandra Luz Lara Devora
 * **Intitución:** Facultad de Informatica Culiacán / Universidad Autónoma de Sinaloa
+
 ---
 
 ## 🚀 Tecnologías utilizadas
