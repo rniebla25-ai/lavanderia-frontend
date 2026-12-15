@@ -4,6 +4,21 @@ Aplicación web de **Punto de Venta (POS), Control de Entregas, Planchado a Dest
 
 ---
 
+## 👥 Integrantes del Proyecto
+* Barajas Martínez Jesus Manuel
+* Niebla Mejía Rafael
+* Parra Meza Jesus Alexander
+* Saavedra Ortega Juan Manuel
+---
+
+---
+
+## 🎓 Materia e Institución
+* **Materia:** Desarrollo Web del Lado del Cliente
+* **Profesor(a):** Dra. Sandra Luz Lara Devora
+* **Intitución:** Facultad de Informatica Culiacán / Universidad Autónoma de Sinaloa
+---
+
 ## 🚀 Tecnologías utilizadas
 
 * **React + Vite** (JavaScript)
