@@ -220,6 +220,40 @@ export async function SaveSession(employee) {
   });
 }
 
+export async function verifyAdminCredentials(user, password) {
+  const cleanUser = (user || '').trim().toLowerCase();
+  if (!cleanUser || !password) {
+    return { ok: false, mensaje: 'Ingrese usuario y contraseña de administrador.' };
+  }
+
+  await InitEmployeesFromJSON();
+
+  const employee = await searchEmployeesByUser(cleanUser);
+  if (!employee) {
+    return { ok: false, mensaje: 'El usuario ingresado no existe.' };
+  }
+
+  if (!employee.active) {
+    return { ok: false, mensaje: 'Este usuario se encuentra inactivo.' };
+  }
+
+  const normalizedRole = (employee.role || '').trim().toLowerCase();
+  if (normalizedRole !== 'administrador') {
+    return {
+      ok: false,
+      mensaje: 'No cuenta con los permisos necesarios para esta acción.',
+    };
+  }
+
+  const passwordHash = await encryptSHA256(password);
+  if (employee.password_hash !== passwordHash) {
+    return { ok: false, mensaje: 'Contraseña de administrador incorrecta.' };
+  }
+
+  const { password_hash: _omitted, ...secureAdmin } = employee;
+  return { ok: true, admin: secureAdmin };
+}
+
 export async function getActiveSession() {
   const session = await getRecordByKey(STORES.SESSION, 'active');
   return session ? session.employee : null;
