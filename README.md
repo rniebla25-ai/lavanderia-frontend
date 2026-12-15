@@ -117,3 +117,6 @@ lavanderia-frontend/
 
 5. **Abrir la aplicación:**
    Ingresa en tu navegador a la URL que aparece en consola (por defecto `http://localhost:5173`).
+
+6. **Ingresar al Sistema:**
+   Para ingresar es necesario consultar las credenciales de acceso, consulte [Ver credenciales](https://github.com/rniebla25-ai/lavanderia-frontend/blob/main/CREDENCIALES%20DE%20ACCESO.txt).
