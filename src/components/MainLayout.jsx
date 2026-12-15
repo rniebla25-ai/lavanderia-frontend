@@ -246,9 +246,6 @@ export default function MainLayout({ employee, onLogout }) {
               </div>
               <h2>{currentModuleInfo?.label}</h2>
               <p>{currentModuleInfo?.description}</p>
-              <span className="placeholder-badge">
-                Módulo listo para programar en el siguiente paso
-              </span>
               {hasDashboard && (
                 <button
                   type="button"
